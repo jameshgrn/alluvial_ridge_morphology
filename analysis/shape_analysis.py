@@ -65,7 +65,7 @@ def make_figure(config: Optional[Dict[str, Any]] = None) -> Path:
     """Create 5-panel shape classification figure."""
     output_dir = Path(config.get("analysis", {}).get("plots_dir", "output/figures")) if config else Path("output/figures")
     output_dir.mkdir(parents=True, exist_ok=True)
-    out_path = output_dir / "Figure10_shape_classification.png"
+    out_path = output_dir / "Figure8.png"
 
     try:
         classified_path = resolve_classified_path()
@@ -204,7 +204,6 @@ def make_figure(config: Optional[Dict[str, Any]] = None) -> Path:
     ax_c.set_ylabel("Normalized Height", fontsize=10)
 
     fig.savefig(str(out_path), dpi=300, bbox_inches="tight")
-    fig.savefig(str(out_path.with_suffix(".pdf")), bbox_inches="tight")
     plt.close(fig)
     logger.info("Saved shape classification figure: %s", out_path)
     return out_path

@@ -498,7 +498,7 @@ def make_figure(config: Optional[Dict[str, Any]] = None) -> Path:
         else Path("output/figures")
     )
     output_dir.mkdir(parents=True, exist_ok=True)
-    out_path = output_dir / "Figure9_beta_gamma_phase.png"
+    out_path = output_dir / "Figure13.png"
 
     df = load_flanks(
         usecols=[
@@ -570,7 +570,6 @@ def make_figure(config: Optional[Dict[str, Any]] = None) -> Path:
     _panel_sar_vs_slope(ax_sar_s, river_info, scols, is2_df=is2_df)
 
     fig.savefig(str(out_path), dpi=300)
-    fig.savefig(str(out_path.with_suffix(".pdf")))
     plt.close(fig)
     logger.info("Saved Figure 9: %s", out_path)
     return out_path

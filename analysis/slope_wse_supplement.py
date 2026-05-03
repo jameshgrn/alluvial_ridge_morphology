@@ -15,6 +15,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 from scipy import stats
+from scipy.interpolate import CubicSpline
 
 from utils.provenance import resolve_flanks_path
 
@@ -157,9 +158,26 @@ def panel_slope_profile(ax, nodes: pd.DataFrame, river: str, label: str):
         s=45, zorder=4, label=r"$S_\mathrm{obs}$",
     )
 
-    # Validated spline
+    # Reconstruct the cubic spline from reach-level medians (matches pipeline)
+    reach_medians = riv.groupby("reach_id")["slope"].median()
+    reach_cents = riv.groupby("reach_id")["dist_out"].median()
+    valid_reaches = reach_medians.index.intersection(reach_cents.index)
+    rc = reach_cents.loc[valid_reaches].values
+    rs = reach_medians.loc[valid_reaches].values
+    order = np.argsort(rc)
+    rc, rs = rc[order], rs[order]
+    log_rs = np.log10(np.maximum(rs, 1e-10))
+    d_fine = np.linspace(dist_km.min() * 1000, dist_km.max() * 1000, 500)
+    if len(rc) >= 4:
+        cs = CubicSpline(rc, log_rs, bc_type="natural")
+        spline_slope = 10.0 ** cs(d_fine)
+    elif len(rc) >= 2:
+        spline_slope = 10.0 ** np.interp(d_fine, rc, log_rs)
+    else:
+        spline_slope = np.full_like(d_fine, rs[0] if len(rs) else 1e-4)
+
     ax.plot(
-        dist_km, riv["slope"].values,
+        d_fine / 1000, spline_slope,
         color="#4575b4", linewidth=2.0, zorder=5, label=r"Spline $S_M$",
     )
 
@@ -372,14 +390,11 @@ def make_figure():
     print("Panel F: lambda sensitivity...")
     panel_lambda_sensitivity(ax_f, flanks)
 
-    out_png = os.path.join(OUT_DIR, "FigS_swot_processing_quality.png")
-    out_pdf = os.path.join(OUT_DIR, "FigS_swot_processing_quality.pdf")
+    out_png = os.path.join(OUT_DIR, "FigureS1.png")
     fig.savefig(out_png, dpi=300, bbox_inches="tight")
-    fig.savefig(out_pdf, bbox_inches="tight")
     print(f"Saved: {out_png}")
-    print(f"Saved: {out_pdf}")
     plt.close(fig)
-    return [out_png, out_pdf]
+    return [out_png]
 
 
 if __name__ == "__main__":

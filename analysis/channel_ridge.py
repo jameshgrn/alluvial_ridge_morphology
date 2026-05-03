@@ -86,7 +86,7 @@ def make_figure(config: Optional[Dict[str, Any]] = None) -> Path:
     df = _load_data()
     if df.empty:
         logger.error("No data for channel-ridge scaling.")
-        return output_dir / "ridge_channel_scaling_publication_2x3_median_binned.png"
+        return output_dir / "Figure11.png"
 
     colors = setting_colors()
     fig, axs = plt.subplots(2, 3, figsize=(6.5, 3.6))
@@ -440,9 +440,8 @@ def make_figure(config: Optional[Dict[str, Any]] = None) -> Path:
             )
 
     plt.tight_layout(pad=0.1, h_pad=0.5, w_pad=0.5)
-    out_path = output_dir / "ridge_channel_scaling_publication_2x3_median_binned.png"
+    out_path = output_dir / "Figure11.png"
     fig.savefig(str(out_path), dpi=300, bbox_inches="tight")
-    fig.savefig(str(out_path.with_suffix(".pdf")), bbox_inches="tight")
     plt.close(fig)
     logger.info("Saved channel-ridge scaling figure: %s", out_path)
     return out_path

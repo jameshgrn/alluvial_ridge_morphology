@@ -49,7 +49,7 @@ def make_figure(config: Optional[Dict[str, Any]] = None) -> Path:
     df = _load_data()
     if df.empty:
         logger.error("No data for histograms.")
-        return output_dir / "geometric_parameter_histograms.png"
+        return output_dir / "Figure9.png"
 
     fig, axes = plt.subplots(4, 2, figsize=(4, 6))
     axes = axes.flatten()
@@ -196,9 +196,8 @@ def make_figure(config: Optional[Dict[str, Any]] = None) -> Path:
         ax.set_ylabel("Count")
 
     plt.tight_layout(rect=(0, 0, 1, 0.96), h_pad=0.8, w_pad=0.5)
-    out_path = output_dir / "geometric_parameter_histograms.png"
+    out_path = output_dir / "Figure9.png"
     fig.savefig(str(out_path), dpi=300, bbox_inches="tight")
-    fig.savefig(str(out_path.with_suffix(".pdf")), bbox_inches="tight")
     plt.close(fig)
     logger.info("Saved geometric histograms: %s", out_path)
     return out_path

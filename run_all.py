@@ -25,6 +25,7 @@ sys.path.insert(0, str(ROOT))
 
 # Scripts to run in order, with their figure descriptions
 SCRIPTS = [
+    ("analysis.validation", "Figure 4 — FABDEM vs ICESat-2 validation"),
     ("analysis.slope_wse_supplement", "Figure S1 — SWOT processing quality"),
     ("analysis.shape_analysis", "Figure 8 — Curvature classification"),
     ("analysis.geometric_histograms", "Figure 9 — Parameter distributions"),
@@ -33,7 +34,6 @@ SCRIPTS = [
     ("analysis.downstream", "Figure 12 — Downstream geometry evolution"),
     ("analysis.beta_gamma_phase", "Figure 13 — Beta-gamma phase space"),
     ("analysis.sensitivity", "Figure S2 — Threshold sensitivity"),
-    ("analysis.autocorrelation", "Figure S3 — Autocorrelation / effective DOF"),
 ]
 
 

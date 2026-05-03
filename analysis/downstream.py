@@ -217,7 +217,7 @@ def make_figure(config: Optional[Dict[str, Any]] = None) -> Path:
     )
     output_dir = output_dir
     output_dir.mkdir(parents=True, exist_ok=True)
-    out_path = output_dir / "Figure8_downstream_geometry.png"
+    out_path = output_dir / "Figure12.png"
 
     df = _load_geometry_data()
     if df is None or df.empty:

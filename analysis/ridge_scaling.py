@@ -271,7 +271,7 @@ def make_figure(config: Optional[Dict[str, Any]] = None) -> Path:
     df = _load_data()
     if df.empty:
         logger.error("No data loaded for ridge scaling.")
-        return output_dir / "ridge_scaling_relationship_CS_only.png"
+        return output_dir / "Figure10.png"
 
     df_cs = df[df["source"] == "CS"].copy()
     groups = sorted([g for g in df_cs["geomorphic_group"].unique() if pd.notna(g)])
@@ -312,7 +312,7 @@ def make_figure(config: Optional[Dict[str, Any]] = None) -> Path:
     ax_b.set_title("B", fontsize=12, fontweight="bold", loc="left")
 
     fig.tight_layout(pad=0.4)
-    out_path = output_dir / "ridge_scaling_relationship_CS_only.png"
+    out_path = output_dir / "Figure10.png"
     fig.savefig(str(out_path), dpi=300, bbox_inches="tight")
     plt.close(fig)
     logger.info("Saved ridge scaling figure: %s", out_path)

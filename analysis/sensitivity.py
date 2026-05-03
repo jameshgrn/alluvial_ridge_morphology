@@ -72,7 +72,7 @@ def threshold_sensitivity(config: Optional[Dict[str, Any]] = None) -> Path:
         else Path("output/figures")
     )
     output_dir.mkdir(parents=True, exist_ok=True)
-    out_path = output_dir / "sensitivity_thresholds.png"
+    out_path = output_dir / "FigureS2a.png"
 
     try:
         df = load_flanks(
@@ -340,7 +340,7 @@ def lc_window_sensitivity(config: Optional[Dict[str, Any]] = None) -> Path:
         else Path("output/figures")
     )
     output_dir.mkdir(parents=True, exist_ok=True)
-    out_path = output_dir / "sensitivity_lc_window.png"
+    out_path = output_dir / "FigureS2b.png"
 
     # --- Load per-flank β, γ, dist_out ---
     try:
